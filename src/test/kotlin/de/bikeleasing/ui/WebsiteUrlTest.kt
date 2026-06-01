@@ -10,7 +10,7 @@ import org.openqa.selenium.WebDriver
 @ExtendWith(SerenityJUnit5Extension::class)
 class WebsiteUrlTest {
 
-    @Managed(driver = "chrome", options = "headless")
+    @Managed
     lateinit var browser: WebDriver
 
     @Steps

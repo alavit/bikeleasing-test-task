@@ -26,6 +26,13 @@ tasks.test {
     useJUnitPlatform()
 
     systemProperty("file.encoding", "UTF-8")
+    if (System.getProperty("webdriver.driver") == "firefox" && System.getProperty("environment").isNullOrBlank()) {
+        systemProperty("environment", "firefox")
+    }
+    System.getProperties()
+        .filterKeys { it.toString().startsWith("webdriver.") || it.toString() == "environment" }
+        .forEach { (key, value) -> systemProperty(key.toString(), value.toString()) }
+
     testLogging {
         events("passed", "skipped", "failed")
     }

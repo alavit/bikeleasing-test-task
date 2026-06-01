@@ -61,7 +61,11 @@ src/test/kotlin/de/bikeleasing/ui
 https://bikeleasing.de/
 ```
 
-The browser is managed by Serenity using a headless Chrome WebDriver.
+The browser is managed by Serenity. The default browser and headless browser options are configured in:
+
+```text
+src/test/resources/serenity.conf
+```
 
 ### Feature Files
 
@@ -101,6 +105,49 @@ For the default value, the expected URL is:
 https://bikeleasing.de/
 ```
 
+The default UI browser is configured in `serenity.conf`:
+
+```hocon
+webdriver {
+  driver = "chrome"
+
+  capabilities {
+    browserName = "chrome"
+
+    "goog:chromeOptions" {
+      args = [
+        "--headless=new",
+        "--window-size=1920,1080"
+      ]
+    }
+  }
+}
+
+environments {
+  firefox {
+    webdriver {
+      driver = "firefox"
+
+      capabilities {
+        browserName = "firefox"
+
+        "moz:firefoxOptions" {
+          args = ["-headless"]
+        }
+      }
+    }
+  }
+}
+```
+
+You can override the browser at runtime, for example:
+
+```powershell
+.\gradlew.bat test "-Dwebdriver.driver=firefox"
+```
+
+When this Firefox override is used, Gradle maps it to Serenity's `firefox` environment so Firefox-specific headless capabilities are applied.
+
 ## Running Tests
 
 Run all tests:
@@ -139,6 +186,6 @@ target/site/serenity/index.html
 ## Requirements
 
 - Java 21
-- Chrome browser available for the UI test
+- Chrome browser available for the UI test by default
 
 Gradle does not need to be installed globally because the project includes the Gradle Wrapper.
